@@ -1,0 +1,56 @@
+[
+  {
+    "company": "RBC",
+    "program_name": "Student & Graduate Rotational Programs",
+    "category": "Big 5 Bank",
+    "apply_url": "https://jobs.rbc.com/ca/en/campus-recruitment"
+  },
+  {
+    "company": "TD Bank",
+    "program_name": "TD Early Talent (Canada)",
+    "category": "Big 5 Bank",
+    "apply_url": "https://jobs.td.com/en/early-talent/"
+  },
+  {
+    "company": "Scotiabank",
+    "program_name": "TILT New Grad Development",
+    "category": "Big 5 Bank",
+    "apply_url": "https://www.scotiabank.com/careers/en/careers/careers-students-and-new-grads.html"
+  },
+  {
+    "company": "BMO",
+    "program_name": "BMO Campus Recruitment",
+    "category": "Big 5 Bank",
+    "apply_url": "https://jobs.bmo.com/ca/en/students"
+  },
+  {
+    "company": "CIBC",
+    "program_name": "Campus & Early Talent",
+    "category": "Big 5 Bank",
+    "apply_url": "https://www.cibc.com/en/about-cibc/careers/students-and-graduates.html"
+  },
+  {
+    "company": "National Bank",
+    "program_name": "Young Talent & Internships",
+    "category": "Bank",
+    "apply_url": "https://jobs.nbc.ca/en/students/"
+  },
+  {
+    "company": "Manulife",
+    "program_name": "Global Early Talent",
+    "category": "Insurance",
+    "apply_url": "https://careers.manulife.com/global/en/students"
+  },
+  {
+    "company": "Sun Life",
+    "program_name": "Student & New Grad Programs",
+    "category": "Insurance",
+    "apply_url": "https://www.sunlife.ca/en/careers/student-and-new-graduate-programs/"
+  },
+  {
+    "company": "Brookfield",
+    "program_name": "Brookfield Campus Recruiting",
+    "category": "Asset Management",
+    "apply_url": "https://www.brookfield.com/careers/students-and-graduates"
+  }
+]

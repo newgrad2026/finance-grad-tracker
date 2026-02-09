@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canada Finance Grad Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-blue-900">🇨🇦 FinanceNewGrad</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
+                Launch Your Finance Career
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                Direct application links to New Grad & Rotational programs at Canada's top financial institutions.
+            </p>
+        </div>
+
+        <div class="max-w-xl mx-auto mb-10">
+            <div class="relative">
+                <input type="text" id="searchInput" 
+                       class="w-full pl-4 pr-10 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition-all" 
+                       placeholder="Search by company (e.g., RBC, Manulife)...">
+            </div>
+        </div>
+
+        <div id="jobContainer" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
+        <div class="text-center text-slate-500 text-sm">
+            &copy; 2026 FinanceNewGrad. Updates directly from official career pages.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Fetch the data from the JSON file
+        fetch('companies.json')
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('jobContainer');
+                const searchInput = document.getElementById('searchInput');
+
+                // Function to create HTML for a single job card
+                function createCard(job) {
+                    // Determine color based on category for a nice visual touch
+                    let badgeColor = 'bg-blue-100 text-blue-800';
+                    if (job.category === 'Insurance') badgeColor = 'bg-green-100 text-green-800';
+                    if (job.category === 'Asset Management') badgeColor = 'bg-purple-100 text-purple-800';
+
+                    return `
+                        <div class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-100 overflow-hidden flex flex-col h-full">
+                            <div class="p-6 flex-grow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h2 class="text-xl font-bold text-slate-900">${job.company}</h2>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${badgeColor}">
+                                        ${job.category}
+                                    </span>
+                                </div>
+                                <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-1">Program</h3>
+                                <p class="text-slate-700 font-medium mb-4">${job.program_name}</p>
+                            </div>
+                            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100">
+                                <a href="${job.apply_url}" target="_blank" rel="noopener noreferrer" 
+                                   class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors">
+                                    Visit Application Portal &rarr;
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Function to render the list
+                function renderJobs(jobs) {
+                    container.innerHTML = jobs.map(createCard).join('');
+                }
+
+                // Initial render
+                renderJobs(data);
+
+                // Search Filter Logic
+                searchInput.addEventListener('input', (e) => {
+                    const searchTerm = e.target.value.toLowerCase();
+                    const filteredJobs = data.filter(job => 
+                        job.company.toLowerCase().includes(searchTerm) || 
+                        job.program_name.toLowerCase().includes(searchTerm) ||
+                        job.category.toLowerCase().includes(searchTerm)
+                    );
+                    renderJobs(filteredJobs);
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('jobContainer').innerHTML = '<p class="text-center text-red-500 col-span-full">Failed to load job data. Please try again later.</p>';
+            });
+    </script>
+</body>
+</html>
